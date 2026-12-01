@@ -107,6 +107,12 @@
                 "icon": "$(refresh)"
             },
             {
+                "command": "Dase.OpenSettings",
+                "title": "Open Settings",
+                "category": "DASE",
+                "icon": "$(gear)"
+            },
+            {
                 "command": "Dase.ExportToDBML",
                 "title": "Export to DBML",
                 "category": "DASE",

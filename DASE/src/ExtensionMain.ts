@@ -12,6 +12,7 @@ import { XImportFromDBMLCommand } from "./Designers/ORM/Commands/ImportFromDBMLC
 import { XDeleteSelectedCommand } from "./Commands/DeleteSelectedCommand";
 import { XRenameSelectedCommand } from "./Commands/RenameSelectedCommand";
 import { XReloadDataTypesCommand } from "./Commands/ReloadDataTypesCommand";
+import { XOpenSettingsCommand } from "./Commands/OpenSettingsCommand";
 import { XIssuesViewProvider } from "./Views/IssuesViewProvider";
 import { XPropertiesViewProvider } from "./Views/PropertiesViewProvider";
 import { InitializeLogService, GetLogService } from "./Services/LogService";
@@ -67,6 +68,10 @@ export function activate(pContext: vscode.ExtensionContext): void {
 
         // Protege os arquivos gerados: abertos no editor, ficam somente-leitura (na sessão).
         XGeneratedFileGuard.Register(pContext);
+
+        // Settings screen (status-bar gear → styled webview), in the family style of the
+        // Tootega MCP extensions, instead of VS Code's raw settings grid.
+        XOpenSettingsCommand.Register(pContext);
 
         // Register AI Agent Integration (Chat Participant + Language Model Tools)
         RegisterAgentIntegration(pContext, designerProvider);
